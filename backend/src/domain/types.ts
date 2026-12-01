@@ -30,6 +30,7 @@ export type Room = {
 export type User = {
   readonly id: string;
   readonly username: string;
+  readonly fullName: string;
   readonly passwordHash: string;
   readonly role: Role;
   readonly floors: readonly number[];

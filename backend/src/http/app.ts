@@ -51,8 +51,8 @@ export function createApp(deps: { auth: AuthService; rooms: RoomService; tokens:
   });
 
   app.get('/api/auth/me', authenticate, (req, res) => {
-    const { id, username, role } = getActor({ req });
-    sendSuccess({ res, status: 200, data: { id, username, role } });
+    const { id, username, fullName, role } = getActor({ req });
+    sendSuccess({ res, status: 200, data: { id, username, fullName, role } });
   });
 
   app.get('/api/rooms', authenticate, async (req, res) => {
@@ -69,7 +69,7 @@ export function createApp(deps: { auth: AuthService; rooms: RoomService; tokens:
 
   app.get('/api/staff', authenticate, requireRole({ roles: ['supervisor'] }), async (_req, res) => {
     const users = await deps.users.list();
-    const items = users.filter((u) => u.role === 'housekeeper').map((u) => ({ id: u.id, username: u.username, floors: u.floors, onShift: u.onShift }));
+    const items = users.filter((u) => u.role === 'housekeeper').map((u) => ({ id: u.id, username: u.username, fullName: u.fullName, floors: u.floors, onShift: u.onShift }));
     sendSuccess({ res, status: 200, data: { items } });
   });
 

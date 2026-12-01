@@ -8,7 +8,7 @@ export default function HousekeeperPage() {
   return (
     <>
       <h1>My rooms</h1>
-      {error !== null && <p className="error" role="alert">{error}</p>}
+      {error !== null && <div className="error-box" role="alert">{error}</div>}
       <RoomList
         state={state}
         emptyText="No rooms assigned right now."

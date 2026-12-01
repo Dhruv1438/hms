@@ -26,11 +26,19 @@ export function createSeedRooms(): Room[] {
 
 export function createSeedUsers(input: { password: string }): User[] {
   const passwordHash = bcrypt.hashSync(input.password, 10);
-  const make = (username: string, role: User['role'], floors: readonly number[]): User => ({ id: randomUUID(), username, passwordHash, role, floors, onShift: true });
+  const make = (input: { fullName: string; role: User['role']; floors: readonly number[] }): User => ({
+    id: randomUUID(),
+    username: input.fullName.toLowerCase().replace(' ', '.'),
+    fullName: input.fullName,
+    passwordHash,
+    role: input.role,
+    floors: input.floors,
+    onShift: true,
+  });
   return [
-    make('hk1', 'housekeeper', [1]), make('hk2', 'housekeeper', [1]),
-    make('hk3', 'housekeeper', [2]), make('hk4', 'housekeeper', [2]),
-    make('hk5', 'housekeeper', [3]), make('hk6', 'housekeeper', [3]),
-    make('supervisor1', 'supervisor', [1, 2, 3]), make('reception1', 'reception', [1, 2, 3]),
+    make({ fullName: 'Anita Patel', role: 'housekeeper', floors: [1] }), make({ fullName: 'Rahul Shah', role: 'housekeeper', floors: [1] }),
+    make({ fullName: 'Meera Rao', role: 'housekeeper', floors: [2] }), make({ fullName: 'Imran Khan', role: 'housekeeper', floors: [2] }),
+    make({ fullName: 'Sneha Joshi', role: 'housekeeper', floors: [3] }), make({ fullName: 'Karan Mehta', role: 'housekeeper', floors: [3] }),
+    make({ fullName: 'Priya Nair', role: 'supervisor', floors: [1, 2, 3] }), make({ fullName: 'Arjun Desai', role: 'reception', floors: [1, 2, 3] }),
   ];
 }

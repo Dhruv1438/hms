@@ -13,9 +13,9 @@ function pick<T extends string>(input: { values: readonly T[]; value: unknown })
 export function parseSessionUser(value: unknown): SessionUser | null {
   if (!isRecord(value)) return null;
   const role = pick({ values: roles, value: value['role'] });
-  const { id, username } = value;
-  if (typeof id !== 'string' || typeof username !== 'string' || role === undefined) return null;
-  return { id, username, role };
+  const { id, username, fullName } = value;
+  if (typeof id !== 'string' || typeof username !== 'string' || typeof fullName !== 'string' || role === undefined) return null;
+  return { id, username, fullName, role };
 }
 
 function parseRoom(value: unknown): Room | null {
@@ -45,9 +45,9 @@ export function parseRooms(value: unknown): Room[] {
 export function parseHousekeepers(value: unknown): Housekeeper[] {
   return itemsOf(value).flatMap((item) => {
     if (!isRecord(item)) return [];
-    const { id, username, floors, onShift } = item;
-    if (typeof id !== 'string' || typeof username !== 'string' || typeof onShift !== 'boolean' || !Array.isArray(floors)) return [];
-    return [{ id, username, onShift, floors: floors.filter((f): f is number => typeof f === 'number') }];
+    const { id, username, fullName, floors, onShift } = item;
+    if (typeof id !== 'string' || typeof username !== 'string' || typeof fullName !== 'string' || typeof onShift !== 'boolean' || !Array.isArray(floors)) return [];
+    return [{ id, username, fullName, onShift, floors: floors.filter((f): f is number => typeof f === 'number') }];
   });
 }
 

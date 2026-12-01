@@ -16,7 +16,7 @@ try {
     logger.info({ message: 'Seed skipped: database already has users' });
   } else {
     for (const u of createSeedUsers({ password: requireVar('SEED_PASSWORD') })) {
-      await db.execute('INSERT INTO users (id, username, password_hash, role, floors, on_shift) VALUES (?, ?, ?, ?, ?, ?)', [u.id, u.username, u.passwordHash, u.role, u.floors.join(','), u.onShift]);
+      await db.execute('INSERT INTO users (id, username, full_name, password_hash, role, floors, on_shift) VALUES (?, ?, ?, ?, ?, ?, ?)', [u.id, u.username, u.fullName, u.passwordHash, u.role, u.floors.join(','), u.onShift]);
     }
     for (const r of createSeedRooms()) {
       await db.execute('INSERT INTO rooms (id, room_number, floor, tier, status, assignee_id, priority, checkout_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', [r.id, r.roomNumber, r.floor, r.tier, r.status, r.assigneeId, r.priority, r.checkoutAt]);

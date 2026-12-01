@@ -1,4 +1,5 @@
 import { FloorGrid } from '../components/FloorGrid';
+import { StatusLegend } from '../components/StatusLegend';
 import { RoomList } from '../components/RoomList';
 import { WorkloadBars } from '../components/WorkloadBars';
 import { useHousekeepers } from '../hooks/useHousekeepers';
@@ -12,10 +13,11 @@ export default function SupervisorPage() {
   return (
     <>
       <h1>Supervisor console</h1>
-      <p><button className="btn" disabled={busy} onClick={() => { void allocate(); }}>Auto-allocate dirty rooms</button></p>
-      {error !== null && <p className="error" role="alert">{error}</p>}
+      <p><button className="btn block-mobile" disabled={busy} onClick={() => { void allocate(); }}>Auto-allocate dirty rooms</button></p>
+      {error !== null && <div className="error-box" role="alert">{error}</div>}
       {state.status === 'success' && (
         <>
+          <StatusLegend />
           <FloorGrid rooms={state.rooms} />
           <h2>Workload</h2>
           <WorkloadBars rooms={state.rooms} staff={staff} />

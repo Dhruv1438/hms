@@ -7,11 +7,14 @@ export function AppShell({ user, onSignOut, children }: Props) {
   return (
     <>
       <header className="shell-header">
-        <strong>Housekeeping · {user.role}</strong>
-        <span>
-          <span className="muted">{user.username} </span>
-          <button className="btn secondary" onClick={() => { void onSignOut(); }}>Sign out</button>
-        </span>
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true">H</span>
+          <span>Housekeeping</span>
+        </div>
+        <div className="user-box">
+          <span><span className="role-chip">{user.role}</span> <span className="user-name">{user.fullName}</span></span>
+          <button className="btn secondary compact" onClick={() => { void onSignOut(); }}>Sign out</button>
+        </div>
       </header>
       <main className="shell-main">{children}</main>
     </>

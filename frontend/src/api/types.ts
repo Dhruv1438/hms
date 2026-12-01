@@ -12,6 +12,6 @@ export type RoomAction = (typeof roomActions)[number];
 
 export const cleaningMinutes = { standard: 25, deluxe: 35, suite: 50 } as const satisfies Record<RoomTier, number>;
 
-export type SessionUser = { id: string; username: string; role: Role };
+export type SessionUser = { id: string; username: string; fullName: string; role: Role };
 export type Room = { id: string; roomNumber: string; floor: number; tier: RoomTier; status: RoomStatus; assigneeId: string | null; priority: boolean };
-export type Housekeeper = { id: string; username: string; floors: number[]; onShift: boolean };
+export type Housekeeper = { id: string; username: string; fullName: string; floors: number[]; onShift: boolean };

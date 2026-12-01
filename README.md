@@ -28,7 +28,7 @@ pnpm install
 docker compose up -d db          # optional local MySQL (set MYSQL_PASSWORD / MYSQL_ROOT_PASSWORD)
 set -a; source .env; set +a
 pnpm db:migrate                  # applies db/migrations in order
-pnpm db:seed                     # demo staff (hk1-hk6, supervisor1, reception1) + 90 rooms
+pnpm db:seed                     # demo staff (e.g. anita.patel, priya.nair, arjun.desai) + 90 rooms
 pnpm dev                         # API on :3000, web on :5173 (Vite proxies /api and /socket.io)
 pnpm test                        # backend tests (in-memory adapters, no DB needed)
 ```

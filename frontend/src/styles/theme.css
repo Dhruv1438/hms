@@ -1,13 +1,17 @@
 :root {
-  --color-bg: #f5f7fa;
+  --color-bg: #f3f5f9;
   --color-surface: #ffffff;
   --color-text: #1b2430;
-  --color-muted: #5b6776;
-  --color-border: #d5dbe3;
+  --color-muted: #566272;
+  --color-border: #d9dfe8;
   --color-primary: #1f5fbf;
+  --color-primary-hover: #194e9b;
+  --color-primary-soft: #e8f0fc;
   --color-primary-contrast: #ffffff;
   --color-danger: #b3261e;
-  --status-occupied: #e3e6ea;
+  --color-danger-soft: #fdecea;
+  --color-focus: #7aa7ec;
+  --status-occupied: #e6e9ee;
   --status-dirty: #fde3c4;
   --status-in-progress: #cfe3fb;
   --status-clean: #d3f0da;
@@ -16,10 +20,13 @@
   --space-2: 8px;
   --space-3: 16px;
   --space-4: 24px;
-  --radius: 8px;
+  --space-5: 32px;
+  --radius: 10px;
+  --shadow-card: 0 1px 2px rgba(20, 30, 50, 0.06), 0 4px 16px rgba(20, 30, 50, 0.06);
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-size-base: 16px;
   --font-size-small: 14px;
-  --font-size-title: 22px;
+  --font-size-title: 24px;
+  --font-size-section: 18px;
   --tap-target: 48px;
 }

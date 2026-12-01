@@ -7,7 +7,7 @@ import type { Room, RoomStatus, User } from '../domain/types.js';
 import type { AuditRepository, RoomRepository, UserRepository } from './types.js';
 
 const ROOM_COLUMNS = 'id, room_number, floor, tier, status, assignee_id, priority, checkout_at';
-const USER_COLUMNS = 'id, username, password_hash, role, floors, on_shift';
+const USER_COLUMNS = 'id, username, full_name, password_hash, role, floors, on_shift';
 
 function toRoom(row: RowDataPacket): Room {
   const tier = findOption({ values: roomTiers, value: colString({ row, key: 'tier' }) });
@@ -32,6 +32,7 @@ function toUser(row: RowDataPacket): User {
   return {
     id: colString({ row, key: 'id' }),
     username: colString({ row, key: 'username' }),
+    fullName: colString({ row, key: 'full_name' }),
     passwordHash: colString({ row, key: 'password_hash' }),
     role,
     floors,

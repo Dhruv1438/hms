@@ -21,8 +21,8 @@ export function RoomList({ state, emptyText, select, renderActions }: Props) {
       {rooms.map((room) => (
         <div className="card" key={room.id}>
           <div>
-            <strong>Room {room.roomNumber}</strong> <span className="muted">floor {room.floor} · {room.tier}{room.priority ? ' · URGENT' : ''}</span>
-            <div><StatusBadge status={room.status} /></div>
+            <div className="room-title"><strong>Room {room.roomNumber}</strong> <span className="muted">floor {room.floor} · {room.tier}</span>{room.priority && <span className="urgent"> · URGENT</span>}</div>
+            <StatusBadge status={room.status} />
           </div>
           <div className="actions">{renderActions(room)}</div>
         </div>

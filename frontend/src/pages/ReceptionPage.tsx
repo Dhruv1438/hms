@@ -8,7 +8,7 @@ export default function ReceptionPage() {
   return (
     <>
       <h1>Reception desk</h1>
-      {error !== null && <p className="error" role="alert">{error}</p>}
+      {error !== null && <div className="error-box" role="alert">{error}</div>}
       <h2>Ready to sell</h2>
       <RoomList
         state={state}

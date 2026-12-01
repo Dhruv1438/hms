@@ -14,7 +14,7 @@ import { createTokenService } from '../src/services/tokenService.js';
 export const PASSWORD = 'test-password-123';
 
 export function makeUser(input: { username: string; role: User['role']; floors?: readonly number[] }): User {
-  return { id: randomUUID(), username: input.username, passwordHash: bcrypt.hashSync(PASSWORD, 4), role: input.role, floors: input.floors ?? [1], onShift: true };
+  return { id: randomUUID(), username: input.username, fullName: input.username, passwordHash: bcrypt.hashSync(PASSWORD, 4), role: input.role, floors: input.floors ?? [1], onShift: true };
 }
 
 export function makeRoom(input: Partial<Room> = {}): Room {
