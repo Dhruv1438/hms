@@ -32,6 +32,9 @@ export function createApp(deps: { auth: AuthService; rooms: RoomService; tokens:
   app.disable('x-powered-by');
   app.use(express.json({ limit: '10kb', type: 'application/json' }));
 
+  // Socket.IO answers /socket.io requests itself on the same HTTP server; Express must not also respond.
+  app.use('/socket.io', () => {});
+
   const authenticate = createAuthenticate({ tokens: deps.tokens, users: deps.users });
 
   app.post('/api/auth/login', async (req, res) => {

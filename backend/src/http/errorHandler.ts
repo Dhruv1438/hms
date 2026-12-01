@@ -7,7 +7,11 @@ export const notFoundHandler: RequestHandler = (_req, res) => {
   sendError({ res, status: 404, message: 'Not found' });
 };
 
-export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+export const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
+  if (res.headersSent) {
+    next(err);
+    return;
+  }
   if (err instanceof AppError) {
     sendError({ res, status: err.statusCode, message: err.message });
     return;
