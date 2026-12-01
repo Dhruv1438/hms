@@ -1,0 +1,15 @@
+# Local MySQL for development. The app reads DATABASE_URL from the environment.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: hms
+      MYSQL_USER: hms
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - hms-db:/var/lib/mysql
+volumes:
+  hms-db:
