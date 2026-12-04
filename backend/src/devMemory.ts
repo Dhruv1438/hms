@@ -14,8 +14,9 @@ import { logger } from './utils/logger.js';
 
 if (process.env['NODE_ENV'] === 'production') throw new Error('devMemory must not run in production');
 
-const users = createMemoryUserRepository({ users: createSeedUsers({ password: requireVar('SEED_PASSWORD') }) });
-const rooms = createMemoryRoomRepository({ rooms: createSeedRooms() });
+const seedUsers = createSeedUsers();
+const users = createMemoryUserRepository({ users: seedUsers });
+const rooms = createMemoryRoomRepository({ rooms: createSeedRooms({ users: seedUsers, now: new Date() }) });
 const audit = createMemoryAuditRepository();
 const tokens = createTokenService({ secret: requireVar('JWT_SECRET') });
 const httpServer = createServer();

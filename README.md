@@ -15,7 +15,6 @@ The database is reached through one environment link. Copy `.env.example` to `.e
 ```
 DATABASE_URL=mysql://user:password@host:3306/hms
 JWT_SECRET=<32+ random characters>
-SEED_PASSWORD=<demo staff password, non-production only>
 PORT=3000
 ```
 
@@ -28,7 +27,7 @@ pnpm install
 docker compose up -d db          # optional local MySQL (set MYSQL_PASSWORD / MYSQL_ROOT_PASSWORD)
 set -a; source .env; set +a
 pnpm db:migrate                  # applies db/migrations in order
-pnpm db:seed                     # demo staff (e.g. anita.patel, priya.nair, arjun.desai) + 90 rooms
+pnpm db:seed                     # demo staff + 90 rooms. Logins: firstname / firstname@123 (priya = supervisor, arjun = reception, anita = housekeeper)
 pnpm dev                         # API on :3000, web on :5173 (Vite proxies /api and /socket.io)
 pnpm test                        # backend tests (in-memory adapters, no DB needed)
 ```
